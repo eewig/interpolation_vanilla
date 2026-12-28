@@ -250,7 +250,12 @@ function serializeXColumn(axisColumn) {
   } else {
     dayjsSerializerFunction = (x) => dayjsBaseSerializerFunc(x).local();
   }
-  return axisColumn.map(x => dayjsSerializerFunction(x).format());
+  
+  let datetimeFormat = "YYYY-MM-DD HH:mm:ss";
+  if (stepDataTypeInput.value === 'ms') {
+    datetimeFormat = "YYYY-MM-DD HH:mm:ss.SSS";
+  }
+  return axisColumn.map(x => dayjsSerializerFunction(x).format(datetimeFormat));
 }
 
 function validateXColumn(axisColumn, columnTitle) {
